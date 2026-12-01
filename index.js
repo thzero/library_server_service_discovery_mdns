@@ -33,7 +33,7 @@ class MdnsDiscoveryService extends DiscoveryService {
 			this._enforceNotEmpty('MdnsDiscoveryService', 'initializeDiscovery', opts, 'opts', null);
 			this._enforceNotNull('MdnsDiscoveryService', 'initializeDiscovery', opts.port, 'port', null);
 
-			if (!opts.dns && (opts.dns && !opts.dns.local)) {
+			if (!opts.dns || !opts.dns.local) {
 				this._logger.warn('MdnsDiscoveryService', 'initializeDiscovery', 'Did not initialize MDNS as not DNS is not specified as local.', null, null);
 				return this._success();
 			}
@@ -41,7 +41,7 @@ class MdnsDiscoveryService extends DiscoveryService {
 			return await this._initializeDiscovery(opts);
 		}
 		catch(err) {
-			return this._error('MdnsDiscoveryService', 'initializeDiscovery', null, err, null, null, correlationId);
+			return this._error('MdnsDiscoveryService', 'initializeDiscovery', null, err, null, null, null);
 		}
 	}
 
